@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OUTBREAK · Every replicator, ranked by R0</title>
+<meta name="description" content="Every coin on SIR's replicator pad, read from SIR and the chain: wallets infected, how many then bought, what each buyer cost, and a wallet test.">
+<meta name="theme-color" content="#0A1426">
+<meta property="og:title" content="OUTBREAK · Every replicator, ranked by R0">
+<meta property="og:description" content="Every coin on SIR's replicator pad: wallets infected, how many then bought, SOL per buyer. Paste a wallet and see if you're infected.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/launch.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="bar">
+  <a class="wm" href="/" aria-label="OUTBREAK"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="#F2F5FA"/><circle cx="10" cy="10" r="6.2" fill="none" stroke="#8592AB" stroke-width="1"/><circle cx="10" cy="10" r="9.2" fill="none" stroke="#3C4A66" stroke-width="1" stroke-dasharray="1.2 2.6"/><circle cx="16.1" cy="6.6" r="1.5" fill="#2CFF8F"/></svg>OUTBREAK</a>
+  <div class="r m"><span id="status"><i class="live"></i>Reading the pad…</span><span id="links" class="hide-s"></span></div>
+</header>
+<main class="grid">
+  <div class="hd">
+    <h1>Every replicator, ranked by R0.</h1>
+    <p class="sub">Every coin on SIR's replicator pad, read from SIR and the chain: wallets infected, how many then bought, and what each buyer cost.</p>
+    <div class="ca m" id="ca"></div>
+  </div>
+  <figure class="net" id="net"><div class="netbox" id="netbox"></div><div class="leg"><span><i class="o"></i>Launch</span><span><i></i>Infected wallet</span><span><i class="b"></i>Infected wallet that bought</span><span class="sc m">1 dot = 20 wallets · layout illustrative</span></div></figure>
+  <section class="top" id="top" aria-live="polite"></section>
+  <aside class="check" id="check">
+    <h2>Am I infected?</h2>
+    <p class="lead">Paste a wallet. See which pad strains were dropped into it and whether they spread.</p>
+    <form id="chk" autocomplete="off"><input id="addr" aria-label="Wallet address" placeholder="Wallet address" spellcheck="false" autocapitalize="off" autocomplete="off"><button class="go" id="go" type="submit">Check<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></button></form>
+    <div class="res" id="res" aria-live="polite"></div>
+  </aside>
+  <section class="tbl" id="tbl"><p class="m" style="color:var(--dim);font-size:12.5px">Loading strains…</p></section>
+</main>
+
+<section class="how" id="method">
+  <h2>How OUTBREAK reads a strain</h2>
+  <p class="lead">SIR's replicator pad drops a coin into wallets. A wallet that was dropped to is infected. OUTBREAK counts what happens next and shows every number with the formula behind it. A number that can't be computed is not shown.</p>
+  <div class="defs">
+    <div class="def"><h3>Infected</h3><p>Wallets the strain's own airdrop wallet sent the token to.</p><span class="d">Counted by SIR, read from sir.computer.</span></div>
+    <div class="def"><h3>Bought</h3><p>Infected wallets that then bought the coin.</p><span class="d">Counted by SIR, read from sir.computer.</span></div>
+    <div class="def"><h3>Bought per 100</h3><p>How many of every 100 infected wallets bought. The table is ranked by this, for strains with at least 1,000 infected wallets. Smaller strains are listed below with their numbers but not ranked.</p><code>bought ÷ infected × 100</code></div>
+    <div class="def"><h3>SOL per buyer</h3><p>What the strain spent on infections for each buyer it got. SIR charges 0.000975 SOL per infection: 0.00078 sent plus 0.000195 inside.</p><code>infected × 0.000975 SOL ÷ buyers</code></div>
+    <div class="def"><h3>R0</h3><p>Wallets that bought without being infected, per infected wallet that bought. Above 1, a strain spreads on its own. Below 1, it only lives on the drops.</p><code>R0 = wallets that bought without being infected ÷ infected wallets that bought</code><span class="d">Not live yet. SIR does not publish who bought, so R0 needs a read of each coin's buyers on chain. Until that read is on, R0 shows as "—" and is never estimated.</span></div>
+    <div class="def"><h3>The net</h3><p>One dot is 20 wallets, grey for infected, green for infected wallets that bought. The dot counts are real. Where each dot sits is drawn, not measured.</p></div>
+  </div>
+  <h3 class="sec">How "Am I infected?" works</h3>
+  <ul>
+    <li>Every infection is a token transfer from the strain's airdrop wallet into the target wallet. The test reads your wallet directly on Solana, in your browser, and looks for that transfer.</li>
+    <li>It checks your wallet's token account for every pad strain. For each one it finds, it reads the first transaction on that account and compares who paid for it with the strain's airdrop wallet.</li>
+    <li>"Dropped" means the strain's airdrop wallet put it there. "Own" means it got there another way, for example you bought it.</li>
+    <li>It reads token accounts that are still open. <span>A dropped token whose account was closed no longer shows.</span></li>
+    <li>Your wallet address is sent to public Solana nodes to be read. OUTBREAK stores nothing.</li>
+  </ul>
+  <h3 class="sec">Limits</h3>
+  <ul>
+    <li>Strain numbers come from SIR's public data and refresh every 90 seconds. If SIR is unreachable the page shows its last saved snapshot and says so.</li>
+    <li>OUTBREAK is not affiliated with SIR. It is a read-only terminal. Nothing here is financial advice.</li>
+  </ul>
+</section>
+<footer class="foot"><span>OUTBREAK reads public data from sir.computer and Solana.</span><span id="foot-links"></span></footer>
+<noscript><p style="padding:20px;color:#C9D2E2">OUTBREAK needs JavaScript to read the pad.</p></noscript>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

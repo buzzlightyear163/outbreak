@@ -1,0 +1,7 @@
+{
+  "name": "outbreak",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "OUTBREAK: every SIR replicator, ranked."
+}
