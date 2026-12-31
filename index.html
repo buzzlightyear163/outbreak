@@ -52,7 +52,7 @@
   <h3 class="sec">How "Am I infected?" works</h3>
   <ul>
     <li>Every infection is a token transfer from the strain's airdrop wallet into the target wallet. The test reads your wallet directly on Solana, in your browser, and looks for that transfer.</li>
-    <li>It checks your wallet's token account for every pad strain. For each one it finds, it reads the first transaction on that account and compares who paid for it with the strain's airdrop wallet.</li>
+    <li>It checks your wallet's token account for every strain that has infected at least one wallet. For each one it finds, it reads the first transaction on that account and compares who paid for it with the strain's airdrop wallet.</li>
     <li>"Dropped" means the strain's airdrop wallet put it there. "Own" means it got there another way, for example you bought it.</li>
     <li>It reads token accounts that are still open. <span>A dropped token whose account was closed no longer shows.</span></li>
     <li>Your wallet address is sent to public Solana nodes to be read. OUTBREAK stores nothing.</li>

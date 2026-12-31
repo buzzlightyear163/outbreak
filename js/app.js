@@ -182,16 +182,14 @@ async function runCheck(addr) {
   if (!isWallet(addr)) { res.innerHTML = '<p>That is not a Solana wallet address.</p>'; return; }
   if (!state.model) return;
   const m = state.model, s = state.snap;
-  const strains = [
-    ...s.strains.filter((x) => B58.test(x.mint)).map((x) => ({ mint: x.mint, ticker: labelOf(x), name: x.name, airdrop: x.airdrop, infected: x.infected, bought: x.bought })),
-    ...s.waiting.filter((x) => B58.test(x.mint)).map((x) => ({ mint: x.mint, ticker: labelOf(x), name: x.name, airdrop: null, infected: 0, bought: 0 })),
-  ];
+  // only strains that have infected at least one wallet can have dropped anything
+  const strains = s.strains.filter((x) => B58.test(x.mint)).map((x) => ({ mint: x.mint, ticker: labelOf(x), name: x.name, airdrop: x.airdrop, infected: x.infected, bought: x.bought }));
   go.disabled = true; res.innerHTML = '<p class="m">Reading the wallet on Solana…</p>';
   try {
     const hits = await checkWallet(addr.trim(), strains, rpc);
     const dropped = hits.filter((h) => h.kind === 'dropped').length;
     let sum;
-    if (!hits.length) sum = '<p class="sum"><b>Clean.</b> No pad strain in this wallet.</p>';
+    if (!hits.length) sum = '<p class="sum"><b>Clean.</b> None of the infecting pad strains is in this wallet.</p>';
     else if (dropped) sum = `<p class="sum bad"><b>Infected.</b> ${dropped} pad strain${dropped > 1 ? 's were' : ' was'} dropped into this wallet${hits.length > dropped ? `, ${hits.length - dropped} more ${hits.length - dropped > 1 ? 'are' : 'is'} in it` : ''}.</p>`;
     else sum = `<p class="sum"><b>Not infected.</b> ${hits.length} pad strain${hits.length > 1 ? 's are' : ' is'} in this wallet, none dropped by ${hits.length > 1 ? 'their' : 'its'} airdrop wallet.</p>`;
     res.innerHTML = sum + (hits.length ? `<ul class="hits">${hits.map((h) => hitHtml(h, m)).join('')}</ul>` : '') + '<p class="cav">Reads token accounts that are still open. A dropped token whose account was closed no longer shows.</p>';
